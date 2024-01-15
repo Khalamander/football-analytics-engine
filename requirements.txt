@@ -1,0 +1,134 @@
+# =============================================================================
+# CORE DEPENDENCIES
+# =============================================================================
+streamlit>=1.28.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# =============================================================================
+# DATA VISUALIZATION
+# =============================================================================
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0
+
+# =============================================================================
+# WEB SCRAPING & HTTP
+# =============================================================================
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+lxml>=4.9.0
+httpx>=0.25.0  # Async HTTP client
+
+# =============================================================================
+# DATABASE
+# =============================================================================
+# sqlite3 is built-in with Python
+psycopg2-binary>=2.9.0  # PostgreSQL support
+sqlalchemy>=2.0.0
+alembic>=1.12.0  # Database migrations
+
+# =============================================================================
+# API FRAMEWORK
+# =============================================================================
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0  # Settings management
+
+# =============================================================================
+# DATA SOURCES
+# =============================================================================
+soccerdata>=1.4.0  # FBref data access
+
+# =============================================================================
+# AI/ML
+# =============================================================================
+google-generativeai>=0.3.0
+openai>=1.0.0  # Backup AI provider
+langchain>=0.1.0  # LLM framework
+langchain-google-genai>=0.1.0  # Google AI integration
+
+# =============================================================================
+# SECURITY & AUTHENTICATION
+# =============================================================================
+python-jose[cryptography]>=3.3.0  # JWT tokens
+passlib[bcrypt]>=1.7.4  # Password hashing
+python-multipart>=0.0.6  # Form data parsing
+cryptography>=41.0.0  # Encryption
+
+# =============================================================================
+# PERFORMANCE & CACHING
+# =============================================================================
+redis>=5.0.0  # Caching
+psutil>=5.9.0  # System monitoring
+memory-profiler>=0.61.0  # Memory profiling
+line-profiler>=4.1.0  # Line profiling
+
+# =============================================================================
+# CONFIGURATION & ENVIRONMENT
+# =============================================================================
+python-dotenv>=1.0.0
+pydantic-settings>=2.0.0
+click>=8.1.0  # CLI interface
+
+# =============================================================================
+# SCHEDULING & BACKGROUND TASKS
+# =============================================================================
+schedule>=1.2.0
+celery>=5.3.0  # Task queue
+redis>=5.0.0  # Celery broker
+
+# =============================================================================
+# MONITORING & LOGGING
+# =============================================================================
+structlog>=23.1.0  # Structured logging
+sentry-sdk>=1.32.0  # Error tracking
+prometheus-client>=0.17.0  # Metrics
+
+# =============================================================================
+# DEVELOPMENT TOOLS
+# =============================================================================
+jupyter>=1.0.0
+notebook>=6.5.0
+ipykernel>=6.25.0
+black>=23.0.0  # Code formatting
+isort>=5.12.0  # Import sorting
+flake8>=6.0.0  # Linting
+mypy>=1.5.0  # Type checking
+
+# =============================================================================
+# TESTING
+# =============================================================================
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.21.0  # Async testing
+pytest-mock>=3.11.0  # Mocking
+pytest-xdist>=3.3.0  # Parallel testing
+factory-boy>=3.3.0  # Test data factories
+faker>=19.0.0  # Fake data generation
+
+# =============================================================================
+# UTILITIES
+# =============================================================================
+tqdm>=4.65.0
+rich>=13.5.0  # Rich text and beautiful formatting
+typer>=0.9.0  # CLI framework
+tenacity>=8.2.0  # Retry logic
+
+# =============================================================================
+# PRODUCTION DEPLOYMENT
+# =============================================================================
+gunicorn>=21.2.0  # WSGI server
+nginx>=1.0.0  # Reverse proxy (system package)
+supervisor>=4.2.0  # Process management
+
+# =============================================================================
+# OPTIONAL DEPENDENCIES
+# =============================================================================
+# Uncomment for specific features:
+# tensorflow>=2.13.0  # Machine learning
+# torch>=2.0.0  # Deep learning
+# scikit-learn>=1.3.0  # ML algorithms
+# xgboost>=1.7.0  # Gradient boosting
+# lightgbm>=4.0.0  # Gradient boosting

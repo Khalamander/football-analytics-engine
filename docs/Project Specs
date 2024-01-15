@@ -1,0 +1,165 @@
+Project Blueprint: The Football Analytics Engine
+Version: 1.0
+Date: September 5, 2025
+
+1. Project Vision & Mission
+Vision: To create a semi-automated content creation platform that uncovers "hidden truths" in football data, moving beyond surface-level statistics to find narrative-rich, "Moneyball"-style insights.
+
+Mission: To build a custom GUI tool that empowers a user to rapidly query, analyze, and visualize complex football data. The tool will serve as the engine for a unique football analytics blog or social media page, specializing in creative matchups ("Battle Royales"), predictive analysis, and uncovering undervalued talent.
+
+2. Core Features & Functionality
+This project is defined by four key feature pillars:
+
+Pillar 1: The Interactive GUI Dashboard
+
+An intuitive interface for selecting players, teams, and leagues.
+
+A comprehensive checklist/multi-select menu for statistical metrics.
+
+A "matchup" module for direct head-to-head comparisons of two or more entities.
+
+A visualization canvas that renders the selected charts and data tables.
+
+Pillar 2: The Custom "Moneyball" Metrics Engine
+
+The ability to create and save custom-weighted formulas to generate unique player scores (e.g., "Press Resistance Score," "Disruptor Index").
+
+Functionality to rank entire leagues or position groups based on these custom metrics, instantly identifying outliers and undervalued players.
+
+Pillar 3: The "Battle Royale" & Narrative Generator
+
+A system for structuring themed competitions (e.g., "One-Man Army," "Master of Chaos").
+
+Tools to easily generate comparative visualizations (like radar charts or bar charts) that fit a head-to-head narrative format.
+
+Pillar 4: The Natural Language Query Interface
+
+An advanced search bar that accepts plain English questions (e.g., "Who has the most progressive passes in La Liga this season?" or "Harry Kane's last 10 games for Bayern Munich").
+
+An AI-powered backend that parses these questions, queries the database, and returns the relevant statistics and summaries.
+
+3. Technical Architecture
+The system will be built on a 4-tier architecture, ensuring separation of concerns and scalability.
+
+Tier 1: Frontend (The Interface)
+
+Technology: Streamlit (Python library).
+
+Reasoning: Ideal for rapid development of data-centric web applications. It allows for the creation of interactive widgets (sliders, dropdowns, buttons) with minimal code, making it perfect for this project.
+
+Tier 2: Backend (The Logic Engine)
+
+Technology: Python 3.10+ with the Pandas library.
+
+Reasoning: Python is the industry standard for data science. Pandas is the essential library for data manipulation, cleaning, filtering, and aggregation. All calculations for custom metrics and data processing will happen here.
+
+Tier 3: Data Layer (The Source of Truth)
+
+Technology: A local SQLite or PostgreSQL database.
+
+Reasoning: Directly scraping websites like FBref for every query is inefficient and unreliable. The strategy is to scrape data periodically (e.g., nightly) and store it in a structured, local database. This makes queries incredibly fast and reliable. The database will be populated by a separate scraper script.
+
+Tier 4: Intelligence Layer (The AI Assistant)
+
+Technology: Google Gemini API.
+
+Reasoning: This layer will power the natural language feature. A carefully engineered prompt will be sent to the Gemini API, which will return a structured JSON object representing the user's intent. This JSON is then used by the backend to query the database.
+
+4. Data Acquisition & Management
+Primary Source: FBref.com (via StatsBomb data).
+
+Method: A custom web scraper built in Python using the BeautifulSoup and Requests libraries.
+
+Strategy:
+
+Develop a scraper script that runs on a schedule (e.g., once every 24 hours).
+
+The script will target specific leagues and competitions, pulling player and team season stats, as well as individual game logs.
+
+Data will be cleaned and standardized within the script.
+
+The cleaned data will be inserted into the local SQL database, overwriting or updating previous entries.
+
+Contingency: For future expansion or if scraping becomes untenable, the system should be designed to potentially accommodate a paid professional API from a provider like StatsBomb or Opta.
+
+5. Key Visualizations to Implement
+The tool's output must be visually compelling for content creation. The following visualizations are required:
+
+Radar Charts: For comparing multiple stats between 2-3 players, perfect for "Battle Royale" finals.
+
+Bar Charts: Simple and effective for direct head-to-head metric comparisons.
+
+Scatter Plots: Essential for "Moneyball" analysis (e.g., plotting "Custom Score" vs. "Market Value").
+
+Shot Maps: To visualize a player's shot locations, quality (xG), and outcomes in a specific game or time frame.
+
+Heatmaps: To show a player's areas of action on the pitch.
+
+Data Tables: Clean, sortable tables for presenting raw numbers.
+
+6. Development Roadmap: A Phased Approach
+This project will be built in four distinct, sequential phases.
+
+Phase 1: Proof of Concept - The Analyst's Notebook
+
+Goal: Validate the core data analysis logic.
+
+Tasks:
+
+Manually download CSVs from FBref.
+
+Use a Jupyter Notebook to perform analysis with Pandas.
+
+Create the key visualizations using Matplotlib/Seaborn and Plotly.
+
+Outcome: A set of scripts that can successfully analyze local data.
+
+Phase 2: The Core Tool - The GUI
+
+Goal: Build the user-facing application.
+
+Tasks:
+
+Set up a Streamlit project.
+
+Build the UI with player/stat selectors.
+
+Integrate the analysis scripts from Phase 1 to work with the UI.
+
+Display the generated charts and tables within the app.
+
+Outcome: A functional GUI that allows analysis of a static, local dataset.
+
+Phase 3: Automation - The Data Pipeline
+
+Goal: Create a self-updating, robust data source.
+
+Tasks:
+
+Build the FBref scraper.
+
+Set up the SQLite/PostgreSQL database schema.
+
+Connect the scraper to the database to populate it.
+
+Modify the Streamlit app to query the database instead of a local CSV.
+
+Outcome: A tool that works with a comprehensive, automatically updating dataset.
+
+Phase 4: The Intelligence Layer - Natural Language
+
+Goal: Implement the "Stats Muse" style query feature.
+
+Tasks:
+
+Obtain a Google Gemini API key.
+
+Develop the prompt engineering needed to parse user queries into JSON.
+
+Build the complex backend logic to translate the JSON into a precise SQL query.
+
+Integrate the feature into the Streamlit UI.
+
+Handle errors and edge cases gracefully.
+
+Outcome: A fully-featured analytics engine with a powerful, AI-driven search capability.
